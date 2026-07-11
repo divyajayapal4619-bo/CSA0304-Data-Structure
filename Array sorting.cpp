@@ -1,18 +1,22 @@
 #include <stdio.h>
 
-#include <stdio.h>
-
 int main() {
-    int a[5] = {10, 20, 30, 40, 50};
-    int key = 30, i;
+    int a[5] = {40, 10, 50, 20, 30};
+    int i, j, temp;
 
-    for(i = 0; i < 5; i++) {
-        if(a[i] == key) {
-            printf("Element found at position %d", i + 1);
-            return 0;
+    for(i = 0; i < 4; i++) {
+        for(j = 0; j < 4 - i; j++) {
+            if(a[j] > a[j + 1]) {
+                temp = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = temp;
+            }
         }
     }
 
-    printf("Element not found");
+    printf("Sorted Array: ");
+    for(i = 0; i < 5; i++)
+        printf("%d ", a[i]);
+
     return 0;
 }
